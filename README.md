@@ -1,61 +1,262 @@
-# <Agent ID> · <Agent name>
+# Customer Complaint & Refund Agent
 
-> One line: what this agent does and who it helps.
+An AI-powered customer support agent designed to help restaurants and cafes handle delivery and dine-in complaints, verify order information, and recommend refunds or coupons according to business policies.
 
-Built in the **Ziro.digital 20-Day Agent Internship**.
+Built as part of the **Ziro.digital 20-Day Agent Internship**.
 
-## Who uses it
-<Who the users are and the problem they face today. Full detail in PROBLEM.md.>
+## Who Uses It
 
-## What it does
-- <Thing 1>
-- <Thing 2>
-- <Thing 3>
+The primary users are customer support staff working in restaurants, cafes, and food delivery businesses.
 
-## How it works
-<Short explanation + the graph diagram from DESIGN.md.>
+They handle customer complaints about:
+- Missing or incorrect food items.
+- Cold or poor-quality food.
+- Delayed deliveries.
+- Order-related issues during dine-in.
+- Refund and compensation requests.
 
+## The Problem
+
+Restaurant support teams often handle complaints manually through WhatsApp and other communication channels.
+
+This can lead to:
+- Slow responses to unhappy customers.
+- Repeated manual order verification.
+- Inconsistent refund or coupon decisions.
+- Difficulty following company refund policies.
+- Increased workload for customer support staff.
+
+## What the Agent Does
+
+The planned agent workflow will:
+
+1. Understand customer complaints received through WhatsApp.
+2. Identify the order and retrieve relevant order information.
+3. Verify order facts using available records.
+4. Check the applicable refund and compensation policies.
+5. Recommend an appropriate refund or coupon.
+6. Request human approval before taking sensitive actions, such as sending messages or processing compensation.
+
+**Important:** The agent recommends actions based on verified information and configured policies. It must not invent order details or independently perform actions that require human approval.
+
+## How It Works
+
+The agent follows a tool-based workflow with human approval for sensitive actions.
+
+```text
+START
+  |
+  v
+Receive Customer Complaint
+  |
+  v
+Understand the Complaint
+  |
+  v
+Look Up Order Information
+  |
+  v
+Verify Order Details
+  |
+  v
+Check Refund Policy
+  |
+  v
+Recommend Refund or Coupon
+  |
+  v
+Human Approval (if required)
+  |
+  v
+Perform Approved Action
+  |
+  v
+END
 ```
-START -> agent -> (tool call?) -> approval -> tools -> agent -> END
-```
 
-## Run it
+The agent workflow is designed around the following stages:
+
+- **Input:** Customer complaint and order information.
+- **Agent:** Understands the issue and decides which tool is needed.
+- **Tools:** Retrieve order records and support approved actions.
+- **Human approval:** Controls sensitive actions.
+- **Output:** A policy-based recommendation or approved response.
+
+## Technology Stack
+
+- **Language:** Python
+- **Agent framework:** LangGraph
+- **LLM integration:** Configurable model provider
+- **API:** FastAPI
+- **Server:** Uvicorn
+- **Data validation:** Pydantic
+- **Environment configuration:** python-dotenv
+- **Testing:** Pytest
+- **Synthetic data:** Faker
+
+## Project Setup
+
+### 1. Clone the repository
+
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env            # add your model + key (optional: works offline without)
-python scripts/generate_data.py --rows 200
-python -m app.graph             # chat in the terminal
-uvicorn app.api:app --reload    # or run the API on http://localhost:8000
+git clone https://github.com/ziro-Internship/res-15-customer-complaint-and-refund-agent.git
+cd res-15-customer-complaint-and-refund-agent
 ```
 
-## Tests and evals
+### 2. Create a virtual environment
+
+**Windows:**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Copy `.env.example` to `.env`.
+
+**Windows:**
+
+```cmd
+copy .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Configure the required model provider and API key if you want to use an external LLM. Refer to `.env.example` for the available settings.
+
+Never commit `.env` or expose API keys.
+
+### 5. Generate sample data
+
+```bash
+python scripts/generate_data.py --rows 200
+```
+
+### 6. Run the agent
+
+Start the terminal-based agent:
+
+```bash
+python -m app.graph
+```
+
+Or start the API server:
+
+```bash
+uvicorn app.api:app --reload
+```
+
+The API will be available at:
+
+`http://localhost:8000`
+
+## Tests and Evaluations
+
+Run the automated tests:
+
 ```bash
 pytest -q
-python evals/run_evals.py       # writes evals/report.md
 ```
 
-## Deploy
+Run the agent evaluations:
+
+```bash
+python evals/run_evals.py
+```
+
+The evaluation report is generated at:
+
+`evals/report.md`
+
+## Deployment
+
+The project includes Docker configuration.
+
+To build and run the application:
+
 ```bash
 docker compose up --build
 ```
-Live demo: <link> · Demo video: <link>
 
-## Repo map
-| Path | What | Day |
-|---|---|---|
-| `PROBLEM.md` | Users, pain, user stories | 2 |
-| `DATA_SCHEMA.md` | Tables, fields, sample rows | 3 |
-| `scripts/generate_data.py`, `data/`, `DATA_CARD.md` | Synthetic data | 4 |
-| `DESIGN.md` | Graph diagram, state, tools, approvals | 5 |
-| `app/tools/` + `tests/` | Tools with tests | 6-7 |
-| `app/prompts/`, `app/llm.py` | Prompts and model | 8 |
-| `app/graph.py`, `app/state.py` | The agent graph | 9-11 |
-| `app/api.py` | Channel / API | 12 |
-| `EVALS.md`, `evals/` | Test conversations and pass rate | 14-15 |
-| `Dockerfile`, `docker-compose.yml` | Deploy | 16 |
-| `ADOPTION.md`, `config/client.yaml` | Adoption kit | 17 |
+Live Demo: To be added after deployment.
 
-## Rules
-- Never commit `.env`, API keys or real people's data.
-- Risky actions (messages, payments) wait for a human "yes".
+Demo Video: To be added.
+
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `app/` | Agent application and supporting modules |
+| `config/` | Configuration files |
+| `data/` | Sample data |
+| `evals/` | Agent evaluation scripts |
+| `scripts/` | Utility and data-generation scripts |
+| `tests/` | Automated tests |
+| `.env.example` | Example environment configuration |
+| `PROBLEM.md` | Problem definition and user stories |
+| `DATA_SCHEMA.md` | Data structure and field definitions |
+| `DATA_CARD.md` | Dataset documentation |
+| `DESIGN.md` | Agent architecture and workflow |
+| `EVALS.md` | Evaluation approach |
+| `ADOPTION.md` | Adoption and implementation guidance |
+| `requirements.txt` | Python dependencies |
+| `Dockerfile` | Docker build configuration |
+| `docker-compose.yml` | Docker Compose configuration |
+
+## Development Roadmap
+
+The project is being developed through the Ziro.digital 20-Day Agent Internship.
+
+| Day | Planned Work |
+|---|---|
+| 1 | Project kickoff and environment setup |
+| 2 | Problem definition and user stories |
+| 3 | Data schema |
+| 4 | Synthetic data generation |
+| 5 | Agent architecture and design |
+| 6–7 | Tools and testing |
+| 8 | Prompts and LLM integration |
+| 9–11 | Agent graph and state management |
+| 12 | API integration |
+| 14–15 | Evaluations |
+| 16 | Docker deployment |
+| 17 | Adoption documentation |
+
+## Safety and Responsible Usage
+
+- Never commit API keys, passwords, or `.env` files.
+- Use synthetic or authorized data for development and testing.
+- Verify order information before recommending compensation.
+- Follow configured refund and coupon policies.
+- Require human approval for sensitive actions.
+- Never send messages or process compensation without the required approval.
+- Do not disclose another customer's private information.
+
+## Project Goal
+
+The goal is to build a reliable AI agent that reduces manual customer-support work, improves response consistency, and helps restaurant teams resolve complaints efficiently while keeping important decisions under human control.
+
+---
+
+**Project:** Customer Complaint & Refund Agent  
+**Internship:** Ziro.digital 20-Day Agent Internship  
+**Repository:** https://github.com/ziro-Internship/res-15-customer-complaint-and-refund-agent
