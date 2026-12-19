@@ -1,0 +1,372 @@
+[
+  {
+    "refund_id": "REF0001",
+    "complaint_id": "COMP0001",
+    "refund_amount": 154.62,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-10 11:04:09"
+  },
+  {
+    "refund_id": "REF0002",
+    "complaint_id": "COMP0002",
+    "refund_amount": 96.87,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-06 07:10:09"
+  },
+  {
+    "refund_id": "REF0003",
+    "complaint_id": "COMP0003",
+    "refund_amount": 37.32,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 17:51:09"
+  },
+  {
+    "refund_id": "REF0004",
+    "complaint_id": "COMP0007",
+    "refund_amount": 364.63,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-13 15:47:09"
+  },
+  {
+    "refund_id": "REF0005",
+    "complaint_id": "COMP0008",
+    "refund_amount": 514.94,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-17 02:49:09"
+  },
+  {
+    "refund_id": "REF0006",
+    "complaint_id": "COMP0009",
+    "refund_amount": 543.68,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-17 21:20:09"
+  },
+  {
+    "refund_id": "REF0007",
+    "complaint_id": "COMP0010",
+    "refund_amount": 400.95,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 13:50:09"
+  },
+  {
+    "refund_id": "REF0008",
+    "complaint_id": "COMP0011",
+    "refund_amount": 37.19,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-07 03:02:09"
+  },
+  {
+    "refund_id": "REF0009",
+    "complaint_id": "COMP0012",
+    "refund_amount": 37.58,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-06 15:28:09"
+  },
+  {
+    "refund_id": "REF0010",
+    "complaint_id": "COMP0013",
+    "refund_amount": 6.82,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-14 05:57:09"
+  },
+  {
+    "refund_id": "REF0011",
+    "complaint_id": "COMP0016",
+    "refund_amount": 60.44,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 19:03:09"
+  },
+  {
+    "refund_id": "REF0012",
+    "complaint_id": "COMP0017",
+    "refund_amount": 84.31,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-12 17:10:09"
+  },
+  {
+    "refund_id": "REF0013",
+    "complaint_id": "COMP0018",
+    "refund_amount": 336.01,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-04 20:09:09"
+  },
+  {
+    "refund_id": "REF0014",
+    "complaint_id": "COMP0019",
+    "refund_amount": 297.96,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 05:17:09"
+  },
+  {
+    "refund_id": "REF0015",
+    "complaint_id": "COMP0021",
+    "refund_amount": 105.67,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-05 15:28:09"
+  },
+  {
+    "refund_id": "REF0016",
+    "complaint_id": "COMP0022",
+    "refund_amount": 187.12,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 04:42:09"
+  },
+  {
+    "refund_id": "REF0017",
+    "complaint_id": "COMP0023",
+    "refund_amount": 367.64,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-17 15:54:09"
+  },
+  {
+    "refund_id": "REF0018",
+    "complaint_id": "COMP0024",
+    "refund_amount": 308.83,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-15 10:56:09"
+  },
+  {
+    "refund_id": "REF0019",
+    "complaint_id": "COMP0025",
+    "refund_amount": 264.27,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-10 06:16:09"
+  },
+  {
+    "refund_id": "REF0020",
+    "complaint_id": "COMP0026",
+    "refund_amount": 143.43,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-09 04:11:09"
+  },
+  {
+    "refund_id": "REF0021",
+    "complaint_id": "COMP0027",
+    "refund_amount": 305.1,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 09:32:09"
+  },
+  {
+    "refund_id": "REF0022",
+    "complaint_id": "COMP0028",
+    "refund_amount": 12.53,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-06 06:34:09"
+  },
+  {
+    "refund_id": "REF0023",
+    "complaint_id": "COMP0030",
+    "refund_amount": 5.14,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 15:55:09"
+  },
+  {
+    "refund_id": "REF0024",
+    "complaint_id": "COMP0031",
+    "refund_amount": 720.54,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 16:01:09"
+  },
+  {
+    "refund_id": "REF0025",
+    "complaint_id": "COMP0032",
+    "refund_amount": 806.19,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-05 05:39:09"
+  },
+  {
+    "refund_id": "REF0026",
+    "complaint_id": "COMP0033",
+    "refund_amount": 29.88,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 14:56:09"
+  },
+  {
+    "refund_id": "REF0027",
+    "complaint_id": "COMP0034",
+    "refund_amount": 620.65,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 21:17:09"
+  },
+  {
+    "refund_id": "REF0028",
+    "complaint_id": "COMP0035",
+    "refund_amount": 79.97,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-03 19:52:09"
+  },
+  {
+    "refund_id": "REF0029",
+    "complaint_id": "COMP0036",
+    "refund_amount": 638.54,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: wrong_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-14 07:51:09"
+  },
+  {
+    "refund_id": "REF0030",
+    "complaint_id": "COMP0037",
+    "refund_amount": 228.99,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: cold_food",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-11 07:38:09"
+  },
+  {
+    "refund_id": "REF0031",
+    "complaint_id": "COMP0038",
+    "refund_amount": 648.85,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 18:16:09"
+  },
+  {
+    "refund_id": "REF0032",
+    "complaint_id": "COMP0039",
+    "refund_amount": 11.87,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-09 15:59:09"
+  },
+  {
+    "refund_id": "REF0033",
+    "complaint_id": "COMP0040",
+    "refund_amount": 182.39,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-08 12:23:09"
+  },
+  {
+    "refund_id": "REF0034",
+    "complaint_id": "COMP0041",
+    "refund_amount": 185.29,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-15 09:15:09"
+  },
+  {
+    "refund_id": "REF0035",
+    "complaint_id": "COMP0042",
+    "refund_amount": 10.3,
+    "resolution_type": "partial_refund",
+    "reason": "Customer reported: delayed_delivery",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-03 19:49:09"
+  },
+  {
+    "refund_id": "REF0036",
+    "complaint_id": "COMP0043",
+    "refund_amount": 38.35,
+    "resolution_type": "coupon",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-04 02:44:09"
+  },
+  {
+    "refund_id": "REF0037",
+    "complaint_id": "COMP0044",
+    "refund_amount": 16.3,
+    "resolution_type": "escalation",
+    "reason": "Customer reported: missing_item",
+    "approval_status": "pending",
+    "approved_by": null,
+    "created_at": "2026-12-13 00:43:09"
+  }
+]

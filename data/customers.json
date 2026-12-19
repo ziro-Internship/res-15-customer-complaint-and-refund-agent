@@ -1,0 +1,402 @@
+[
+  {
+    "customer_id": "CUST0001",
+    "customer_name": "Aryan Maharaj",
+    "phone": "0000083810",
+    "email": "customer1@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-12-12 13:01:09"
+  },
+  {
+    "customer_id": "CUST0002",
+    "customer_name": "Udant Dewan",
+    "phone": "0000032098",
+    "email": "customer2@example.com",
+    "city": "Miyapur",
+    "created_at": "2026-11-13 13:12:09"
+  },
+  {
+    "customer_id": "CUST0003",
+    "customer_name": "Gagan Sami",
+    "phone": "0000088696",
+    "email": "customer3@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-08-02 09:41:09"
+  },
+  {
+    "customer_id": "CUST0004",
+    "customer_name": "Ayushman Chander",
+    "phone": "0000055302",
+    "email": "customer4@example.com",
+    "city": "Hyderabad",
+    "created_at": "2026-12-12 10:05:09"
+  },
+  {
+    "customer_id": "CUST0005",
+    "customer_name": "Viraj Tiwari",
+    "phone": "0000030495",
+    "email": "customer5@example.com",
+    "city": "Vanasthalipuram",
+    "created_at": "2026-07-18 11:43:09"
+  },
+  {
+    "customer_id": "CUST0006",
+    "customer_name": "Rushil Saini",
+    "phone": "0000026062",
+    "email": "customer6@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-07-05 13:44:09"
+  },
+  {
+    "customer_id": "CUST0007",
+    "customer_name": "Saumya Mall",
+    "phone": "0000054987",
+    "email": "customer7@example.com",
+    "city": "Miyapur",
+    "created_at": "2026-08-26 18:01:09"
+  },
+  {
+    "customer_id": "CUST0008",
+    "customer_name": "Nathaniel Sami",
+    "phone": "0000000851",
+    "email": "customer8@example.com",
+    "city": "Bengaluru",
+    "created_at": "2026-11-08 13:51:09"
+  },
+  {
+    "customer_id": "CUST0009",
+    "customer_name": "Arunima Dugal",
+    "phone": "0000044597",
+    "email": "customer9@example.com",
+    "city": "Kondapur",
+    "created_at": "2026-11-10 05:30:09"
+  },
+  {
+    "customer_id": "CUST0010",
+    "customer_name": "Gayathri Chaudry",
+    "phone": "0000044118",
+    "email": "customer10@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-11-26 00:12:09"
+  },
+  {
+    "customer_id": "CUST0011",
+    "customer_name": "Lajita Chatterjee",
+    "phone": "0000047052",
+    "email": "customer11@example.com",
+    "city": "Chennai",
+    "created_at": "2026-09-21 17:02:09"
+  },
+  {
+    "customer_id": "CUST0012",
+    "customer_name": "Hemangini Lalla",
+    "phone": "0000005695",
+    "email": "customer12@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-08-23 19:11:09"
+  },
+  {
+    "customer_id": "CUST0013",
+    "customer_name": "Tripti Yadav",
+    "phone": "0000049615",
+    "email": "customer13@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-07-31 02:25:09"
+  },
+  {
+    "customer_id": "CUST0014",
+    "customer_name": "Kritika Brar",
+    "phone": "0000082397",
+    "email": "customer14@example.com",
+    "city": "LB Nagar",
+    "created_at": "2026-09-17 18:06:09"
+  },
+  {
+    "customer_id": "CUST0015",
+    "customer_name": "Janaki Handa",
+    "phone": "0000092349",
+    "email": "customer15@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-12-07 15:04:09"
+  },
+  {
+    "customer_id": "CUST0016",
+    "customer_name": "Chakradev Kari",
+    "phone": "0000037930",
+    "email": "customer16@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-10-21 08:54:09"
+  },
+  {
+    "customer_id": "CUST0017",
+    "customer_name": "Fariq Kaul",
+    "phone": "0000036434",
+    "email": "customer17@example.com",
+    "city": "Madhapur",
+    "created_at": "2026-07-10 01:08:09"
+  },
+  {
+    "customer_id": "CUST0018",
+    "customer_name": "Lajita Mall",
+    "phone": "0000048520",
+    "email": "customer18@example.com",
+    "city": "Gachibowli",
+    "created_at": "2026-10-26 15:01:09"
+  },
+  {
+    "customer_id": "CUST0019",
+    "customer_name": "Janya Gaba",
+    "phone": "0000091988",
+    "email": "customer19@example.com",
+    "city": "Vijayawada",
+    "created_at": "2026-07-07 09:40:09"
+  },
+  {
+    "customer_id": "CUST0020",
+    "customer_name": "Isha Kadakia",
+    "phone": "0000083227",
+    "email": "customer20@example.com",
+    "city": "Kukatpally",
+    "created_at": "2026-08-04 13:03:09"
+  },
+  {
+    "customer_id": "CUST0021",
+    "customer_name": "Ekbal Garg",
+    "phone": "0000021417",
+    "email": "customer21@example.com",
+    "city": "Madhapur",
+    "created_at": "2026-09-13 03:19:09"
+  },
+  {
+    "customer_id": "CUST0022",
+    "customer_name": "Nihal Shere",
+    "phone": "0000083886",
+    "email": "customer22@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-07-30 04:35:09"
+  },
+  {
+    "customer_id": "CUST0023",
+    "customer_name": "Anamika Kanda",
+    "phone": "0000042504",
+    "email": "customer23@example.com",
+    "city": "Chennai",
+    "created_at": "2026-12-05 04:26:09"
+  },
+  {
+    "customer_id": "CUST0024",
+    "customer_name": "Daksh Karnik",
+    "phone": "0000004207",
+    "email": "customer24@example.com",
+    "city": "Bengaluru",
+    "created_at": "2026-09-30 00:01:09"
+  },
+  {
+    "customer_id": "CUST0025",
+    "customer_name": "Diya Rattan",
+    "phone": "0000008675",
+    "email": "customer25@example.com",
+    "city": "Miyapur",
+    "created_at": "2026-07-26 13:58:09"
+  },
+  {
+    "customer_id": "CUST0026",
+    "customer_name": "Dominic Kakar",
+    "phone": "0000027869",
+    "email": "customer26@example.com",
+    "city": "Vijayawada",
+    "created_at": "2026-08-13 23:22:09"
+  },
+  {
+    "customer_id": "CUST0027",
+    "customer_name": "Simon Tata",
+    "phone": "0000084259",
+    "email": "customer27@example.com",
+    "city": "Madhapur",
+    "created_at": "2026-11-13 04:10:09"
+  },
+  {
+    "customer_id": "CUST0028",
+    "customer_name": "Tara Dhar",
+    "phone": "0000032325",
+    "email": "customer28@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-07-28 19:02:09"
+  },
+  {
+    "customer_id": "CUST0029",
+    "customer_name": "Liam Koshy",
+    "phone": "0000097912",
+    "email": "customer29@example.com",
+    "city": "LB Nagar",
+    "created_at": "2026-08-31 17:53:09"
+  },
+  {
+    "customer_id": "CUST0030",
+    "customer_name": "Priya Rastogi",
+    "phone": "0000047447",
+    "email": "customer30@example.com",
+    "city": "Miyapur",
+    "created_at": "2026-11-13 19:47:09"
+  },
+  {
+    "customer_id": "CUST0031",
+    "customer_name": "Theodore Devi",
+    "phone": "0000011915",
+    "email": "customer31@example.com",
+    "city": "Bengaluru",
+    "created_at": "2026-12-07 09:09:09"
+  },
+  {
+    "customer_id": "CUST0032",
+    "customer_name": "Gavin Batta",
+    "phone": "0000082240",
+    "email": "customer32@example.com",
+    "city": "Kukatpally",
+    "created_at": "2026-06-27 22:40:09"
+  },
+  {
+    "customer_id": "CUST0033",
+    "customer_name": "Michael Dutta",
+    "phone": "0000008326",
+    "email": "customer33@example.com",
+    "city": "Ameerpet",
+    "created_at": "2026-09-12 16:49:09"
+  },
+  {
+    "customer_id": "CUST0034",
+    "customer_name": "Devansh Rajan",
+    "phone": "0000069352",
+    "email": "customer34@example.com",
+    "city": "Kondapur",
+    "created_at": "2026-07-31 11:35:09"
+  },
+  {
+    "customer_id": "CUST0035",
+    "customer_name": "Upadhriti Wadhwa",
+    "phone": "0000094466",
+    "email": "customer35@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-06-27 18:30:09"
+  },
+  {
+    "customer_id": "CUST0036",
+    "customer_name": "Advay Contractor",
+    "phone": "0000034973",
+    "email": "customer36@example.com",
+    "city": "Bengaluru",
+    "created_at": "2026-07-08 02:11:09"
+  },
+  {
+    "customer_id": "CUST0037",
+    "customer_name": "Harini Choudhury",
+    "phone": "0000038469",
+    "email": "customer37@example.com",
+    "city": "Ameerpet",
+    "created_at": "2026-11-08 22:18:09"
+  },
+  {
+    "customer_id": "CUST0038",
+    "customer_name": "Radhika Dugar",
+    "phone": "0000094646",
+    "email": "customer38@example.com",
+    "city": "Visakhapatnam",
+    "created_at": "2026-10-12 19:30:09"
+  },
+  {
+    "customer_id": "CUST0039",
+    "customer_name": "Aarush Lall",
+    "phone": "0000023416",
+    "email": "customer39@example.com",
+    "city": "Vanasthalipuram",
+    "created_at": "2026-11-21 15:59:09"
+  },
+  {
+    "customer_id": "CUST0040",
+    "customer_name": "Yashica Cherian",
+    "phone": "0000083748",
+    "email": "customer40@example.com",
+    "city": "Vanasthalipuram",
+    "created_at": "2026-07-17 06:09:09"
+  },
+  {
+    "customer_id": "CUST0041",
+    "customer_name": "Yashica Issac",
+    "phone": "0000049009",
+    "email": "customer41@example.com",
+    "city": "Bengaluru",
+    "created_at": "2026-11-07 18:29:09"
+  },
+  {
+    "customer_id": "CUST0042",
+    "customer_name": "Kashvi Edwin",
+    "phone": "0000069514",
+    "email": "customer42@example.com",
+    "city": "Hyderabad",
+    "created_at": "2026-07-19 01:47:09"
+  },
+  {
+    "customer_id": "CUST0043",
+    "customer_name": "Ekiya Suresh",
+    "phone": "0000002552",
+    "email": "customer43@example.com",
+    "city": "Secunderabad",
+    "created_at": "2026-09-18 03:03:09"
+  },
+  {
+    "customer_id": "CUST0044",
+    "customer_name": "Isaac Patil",
+    "phone": "0000007592",
+    "email": "customer44@example.com",
+    "city": "Miyapur",
+    "created_at": "2026-07-27 10:13:09"
+  },
+  {
+    "customer_id": "CUST0045",
+    "customer_name": "Wriddhish Bhardwaj",
+    "phone": "0000095932",
+    "email": "customer45@example.com",
+    "city": "Madhapur",
+    "created_at": "2026-12-01 18:29:09"
+  },
+  {
+    "customer_id": "CUST0046",
+    "customer_name": "Farhan Chada",
+    "phone": "0000016483",
+    "email": "customer46@example.com",
+    "city": "Kukatpally",
+    "created_at": "2026-07-03 20:43:09"
+  },
+  {
+    "customer_id": "CUST0047",
+    "customer_name": "Ekapad Walia",
+    "phone": "0000021643",
+    "email": "customer47@example.com",
+    "city": "Kondapur",
+    "created_at": "2026-08-05 16:51:09"
+  },
+  {
+    "customer_id": "CUST0048",
+    "customer_name": "Kabir Soman",
+    "phone": "0000027760",
+    "email": "customer48@example.com",
+    "city": "Vanasthalipuram",
+    "created_at": "2026-06-26 05:33:09"
+  },
+  {
+    "customer_id": "CUST0049",
+    "customer_name": "Alka Wable",
+    "phone": "0000040857",
+    "email": "customer49@example.com",
+    "city": "Ameerpet",
+    "created_at": "2026-06-30 15:55:09"
+  },
+  {
+    "customer_id": "CUST0050",
+    "customer_name": "Siddharth Zacharia",
+    "phone": "0000057422",
+    "email": "customer50@example.com",
+    "city": "Vanasthalipuram",
+    "created_at": "2026-08-26 09:03:09"
+  }
+]
