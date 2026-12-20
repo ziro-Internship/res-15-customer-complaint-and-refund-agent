@@ -1,8 +1,12 @@
+
 import json
 
 from app.tools.example_tool import lookup_record, send_message
+from app.tools.lookup import get_customer, get_order, get_order_items
+from app.tools.search import search_complaints
 
 
+# Existing tests
 def test_lookup_finds_by_city():
     hits = json.loads(lookup_record.invoke({"query": "Hyderabad"}))
     assert hits, "expected at least one record in Hyderabad"
@@ -16,3 +20,47 @@ def test_lookup_empty_query_returns_nothing():
 
 def test_send_message_is_demo_only():
     assert "(demo)" in send_message.invoke({"to": "Ravi", "text": "hello"})
+
+
+# New customer lookup tests
+def test_get_customer_finds_customer():
+    customer = json.loads(
+        get_customer.invoke({"customer_id": "CUST0001"})
+    )
+    assert customer["customer_id"] == "CUST0001"
+    assert customer["customer_name"] == "Aryan Maharaj"
+
+
+def test_get_customer_not_found():
+    assert get_customer.invoke({"customer_id": "CUST9999"}) == "{}"
+
+
+# New order lookup tests
+def test_get_order_finds_order():
+    order = json.loads(
+        get_order.invoke({"order_id": "ORD0001"})
+    )
+    assert order["order_id"] == "ORD0001"
+    assert order["customer_id"] == "CUST0015"
+
+
+def test_get_order_items_finds_items():
+    items = json.loads(
+        get_order_items.invoke({"order_id": "ORD0001"})
+    )
+    assert items
+    assert all(item["order_id"] == "ORD0001" for item in items)
+
+
+# New complaint search tests
+def test_search_complaints_finds_matching_records():
+    complaints = json.loads(
+        search_complaints.invoke({"query": "wrong_item"})
+    )
+    assert complaints
+    assert all(c["complaint_type"] == "wrong_item" for c in complaints)
+    assert len(complaints) <= 10
+
+
+def test_search_complaints_empty_query():
+    assert search_complaints.invoke({"query": "  "}) == "[]"
