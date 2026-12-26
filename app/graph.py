@@ -12,6 +12,7 @@ from langchain_core.messages import (
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
+from langgraph.types import RetryPolicy
 
 from app.llm import get_llm
 from app.prompts.response import AgentResponse
@@ -138,7 +139,19 @@ def build_graph(llm=None, checkpointer=None):
 
     graph = StateGraph(AgentState)
 
-    graph.add_node("agent", agent)
+    graph.add_node(
+        "agent",
+        agent,
+        retry_policy=RetryPolicy(
+            max_attempts=3,
+            initial_interval=0.1,
+            backoff_factor=2.0,
+            max_interval=1.0,
+            jitter=False,
+            retry_on=RuntimeError,
+        ),
+    )
+
     graph.add_node("approval", approval)
     graph.add_node("tools", ToolNode(TOOLS))
     graph.add_node("format_response", format_response)
