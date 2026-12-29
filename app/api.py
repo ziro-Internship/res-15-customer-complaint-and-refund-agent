@@ -1,13 +1,16 @@
+
 """HTTP API and Web Chat for the Customer Complaint & Refund Agent."""
 
+import json
+
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel, Field
-from uuid import uuid4
 
 from app.graph import build_graph
+from app.tools.tickets import update_ticket_approval
 
 load_dotenv()
 
@@ -157,19 +160,38 @@ def web_chat():
                 box.className = "approval";
 
                 const heading = document.createElement("strong");
-                heading.textContent = "Human approval required";
-
                 const description = document.createElement("p");
-                description.textContent =
-                    "The agent wants to perform: " +
-                    (pendingAction.name || "an action");
-
                 const details = document.createElement("pre");
-                details.textContent = JSON.stringify(
-                    pendingAction.args || {},
-                    null,
-                    2
-                );
+
+                if (pendingAction.type === "ticket_approval") {
+                    heading.textContent = "Manager approval required";
+
+                    description.textContent =
+                        "Review the proposed complaint resolution for ticket " +
+                        (pendingAction.ticket_id || "Unknown");
+
+                    details.textContent = JSON.stringify({
+                        ticket_id: pendingAction.ticket_id,
+                        proposed_resolution:
+                            pendingAction.proposed_resolution,
+                        proposed_amount:
+                            pendingAction.refund_coupon_amount,
+                        warning:
+                            "Approval records the decision only. No refund is processed."
+                    }, null, 2);
+                } else {
+                    heading.textContent = "Human approval required";
+
+                    description.textContent =
+                        "The agent wants to perform: " +
+                        (pendingAction.name || "an action");
+
+                    details.textContent = JSON.stringify(
+                        pendingAction.args || {},
+                        null,
+                        2
+                    );
+                }
 
                 const approveButton = document.createElement("button");
                 approveButton.textContent = "Approve";
@@ -180,13 +202,20 @@ def web_chat():
                 rejectButton.className = "reject";
                 rejectButton.onclick = () => handleApproval(false);
 
-                box.append(heading, description, details,
-                    approveButton, rejectButton);
+                box.append(
+                    heading,
+                    description,
+                    details,
+                    approveButton,
+                    rejectButton
+                );
+
                 approval.appendChild(box);
             }
 
             async function handleApproval(approve) {
                 statusText.textContent = "Processing approval...";
+
                 const buttons = approval.querySelectorAll("button");
                 buttons.forEach(button => button.disabled = true);
 
@@ -200,11 +229,13 @@ def web_chat():
                         })
                     });
 
-                    if (!response.ok) {
-                        throw new Error("Approval request failed.");
-                    }
-
                     const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.detail || "Approval request failed."
+                        );
+                    }
 
                     if (data.reply) {
                         addMessage(data.reply, "agent");
@@ -241,11 +272,13 @@ def web_chat():
                             })
                         });
 
-                        if (!response.ok) {
-                            throw new Error("Chat request failed.");
-                        }
-
                         const data = await response.json();
+
+                        if (!response.ok) {
+                            throw new Error(
+                                data.detail || "Chat request failed."
+                            );
+                        }
 
                         if (data.reply) {
                             addMessage(data.reply, "agent");
@@ -279,12 +312,12 @@ def chat(body: ChatIn):
 
     out = graph.invoke(
         {"messages": [HumanMessage(content=body.message)]},
-        config
+        config,
     )
 
     return {
         "reply": out["messages"][-1].content,
-        "pending_action": out.get("pending_action")
+        "pending_action": out.get("pending_action"),
     }
 
 
@@ -292,22 +325,85 @@ def chat(body: ChatIn):
 def approve(body: ApproveIn):
     config = {"configurable": {"thread_id": body.thread_id}}
 
+    # Read the pending action from the saved graph state.
+    snapshot = graph.get_state(config)
+    pending_action = snapshot.values.get("pending_action")
+
+    if not pending_action:
+        raise HTTPException(
+            status_code=409,
+            detail="There is no pending action requiring approval.",
+        )
+
+    # Complaint-ticket decisions use the ticket storage helper.
+    if pending_action.get("type") == "ticket_approval":
+        ticket_id = pending_action.get("ticket_id")
+
+        if not ticket_id:
+            raise HTTPException(
+                status_code=400,
+                detail="The pending ticket has no ticket ID.",
+            )
+
+        result = json.loads(
+            update_ticket_approval(ticket_id, body.approve)
+        )
+
+        if result.get("status") != "updated":
+            raise HTTPException(
+                status_code=409,
+                detail=result.get(
+                    "message",
+                    "The ticket decision could not be saved.",
+                ),
+            )
+
+        graph.update_state(
+            config,
+            {"pending_action": None},
+        )
+
+        if body.approve:
+            reply = (
+                f"Ticket {ticket_id} was approved by the manager. "
+                "The approval decision has been saved. "
+                "No refund has been processed."
+            )
+        else:
+            reply = (
+                f"Ticket {ticket_id} was rejected by the manager. "
+                "The rejection decision has been saved. "
+                "No refund has been processed."
+            )
+
+        return {
+            "reply": reply,
+            "pending_action": None,
+            "ticket": result.get("ticket"),
+            "refund_processed": False,
+        }
+
+    # Preserve the existing send_message approval workflow.
     if not body.approve:
-        graph.update_state(config, {"pending_action": None})
+        graph.update_state(
+            config,
+            {"pending_action": None},
+        )
+
         return {
             "reply": "Okay, I won't do that.",
-            "pending_action": None
+            "pending_action": None,
         }
 
     graph.update_state(
         config,
         {"approved": True},
-        as_node="agent"
+        as_node="agent",
     )
 
     out = graph.invoke(None, config)
 
     return {
         "reply": out["messages"][-1].content,
-        "pending_action": out.get("pending_action")
+        "pending_action": out.get("pending_action"),
     }

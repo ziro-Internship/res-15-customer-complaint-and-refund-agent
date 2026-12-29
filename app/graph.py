@@ -1,5 +1,5 @@
 
-"""The agent graph with Day 8 structured response support."""
+"""The agent graph with structured responses and approval support."""
 
 import json
 from pathlib import Path
@@ -100,6 +100,7 @@ def build_graph(llm=None, checkpointer=None):
         data = None
         status = "success"
         order_id = None
+        pending_action = None
 
         if tool_result is not None:
             raw = tool_result.content
@@ -110,6 +111,26 @@ def build_graph(llm=None, checkpointer=None):
                 if isinstance(parsed, dict):
                     data = parsed
                     order_id = parsed.get("order_id")
+
+                    # Only tickets awaiting manager approval
+                    # create a pending approval action.
+                    if (
+                        parsed.get("status") == "created"
+                        and isinstance(parsed.get("ticket"), dict)
+                    ):
+                        ticket = parsed["ticket"]
+
+                        if ticket.get("approval_status") == "pending":
+                            pending_action = {
+                                "type": "ticket_approval",
+                                "ticket_id": ticket.get("ticket_id"),
+                                "refund_coupon_amount": ticket.get(
+                                    "refund_coupon_amount", 0
+                                ),
+                                "proposed_resolution": ticket.get(
+                                    "proposed_resolution", ""
+                                ),
+                            }
 
                 elif isinstance(parsed, list):
                     data = {"results": parsed}
@@ -134,7 +155,8 @@ def build_graph(llm=None, checkpointer=None):
         )
 
         return {
-            "structured_response": response.model_dump()
+            "structured_response": response.model_dump(),
+            "pending_action": pending_action,
         }
 
     graph = StateGraph(AgentState)
@@ -182,6 +204,8 @@ if __name__ == "__main__":
     from dotenv import load_dotenv
     from langchain_core.messages import HumanMessage
 
+    from app.tools.tickets import update_ticket_approval
+
     load_dotenv()
 
     graph = build_graph()
@@ -195,23 +219,50 @@ if __name__ == "__main__":
             config,
         )
 
-        if out.get("pending_action"):
-            print(f"Needs your approval: {out['pending_action']}")
+        pending_action = out.get("pending_action")
 
-            if input("Approve? (y/n) ").strip().lower() == "y":
-                graph.update_state(
-                    config,
-                    {"approved": True},
-                    as_node="agent",
+        if pending_action:
+            print(f"Needs your approval: {pending_action}")
+
+            if pending_action.get("type") == "ticket_approval":
+                decision = (
+                    input("Approve proposed resolution? (y/n) ")
+                    .strip()
+                    .lower()
                 )
-                out = graph.invoke(None, config)
-            else:
+
+                approved = decision == "y"
+
+                result = update_ticket_approval(
+                    pending_action["ticket_id"],
+                    approved,
+                )
+
+                print("Ticket decision:", result)
+
                 graph.update_state(
                     config,
                     {"pending_action": None},
                 )
-                print("Okay, cancelled.")
-                continue
+
+                print("A manager decision was recorded.")
+                print("No refund was processed.")
+
+            else:
+                if input("Approve? (y/n) ").strip().lower() == "y":
+                    graph.update_state(
+                        config,
+                        {"approved": True},
+                        as_node="agent",
+                    )
+                    out = graph.invoke(None, config)
+                else:
+                    graph.update_state(
+                        config,
+                        {"pending_action": None},
+                    )
+                    print("Okay, cancelled.")
+                    continue
 
         print(out["messages"][-1].content)
         print("Structured response:", out.get("structured_response"))

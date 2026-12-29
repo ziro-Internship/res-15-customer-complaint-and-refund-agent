@@ -5,6 +5,7 @@ With LLM_MODEL set, the real model is used.
 Without it, OfflineLLM provides rule-based tool calling for local testing.
 """
 
+import json
 import os
 import re
 import uuid
@@ -26,7 +27,14 @@ class OfflineLLM:
     def invoke(self, messages: list[BaseMessage]) -> AIMessage:
         last = messages[-1]
 
+        # Continue the refund workflow after a calculator result.
         if isinstance(last, ToolMessage):
+            if last.name == "calculate_refund":
+                return self._handle_refund_result(messages, last)
+
+            if last.name == "create_complaint_ticket":
+                return self._handle_ticket_result(last)
+
             return AIMessage(
                 content=f"Here is what I found: {last.content}"
             )
@@ -34,6 +42,24 @@ class OfflineLLM:
         text = last.content if isinstance(last, HumanMessage) else ""
         text = text if isinstance(text, str) else str(text)
         lower = text.lower()
+
+        # Refund calculation must be checked before generic complaint search.
+        complaint_id = re.search(r"\bCOMP\d+\b", text, re.I)
+
+        if complaint_id and any(
+            word in lower
+            for word in ["refund", "compensation", "calculate"]
+        ):
+            item_name, quantity = self._parse_refund_details(text)
+
+            return _call(
+                "calculate_refund",
+                {
+                    "complaint_id": complaint_id.group(0),
+                    "item_name": item_name,
+                    "affected_quantity": quantity,
+                },
+            )
 
         # Send a demo customer message (approval required).
         sent = re.search(
@@ -180,6 +206,158 @@ class OfflineLLM:
                 "complaints, refunds, demo calendar slots, and project "
                 "documents. Please provide the relevant ID or search details."
             )
+        )
+
+    @staticmethod
+    def _parse_refund_details(text: str) -> tuple[str, int]:
+        """Extract only explicitly stated item names and quantities."""
+
+        complaint_match = re.search(r"\bCOMP\d+\b", text, re.I)
+
+        if not complaint_match:
+            return "", 0
+
+        remaining = text[complaint_match.end():].strip()
+
+        patterns = [
+            r"\b(?:item|for)\s+(.+?)\s+(?:quantity|qty)\s*[:=]?\s*(\d+)\b",
+            r"\bitem\s*[:=]\s*(.+?)\s*,?\s*(?:quantity|qty)\s*[:=]?\s*(\d+)\b",
+        ]
+
+        for pattern in patterns:
+            match = re.search(pattern, remaining, re.I)
+
+            if match:
+                return match.group(1).strip(" ,.:;"), int(match.group(2))
+
+        return "", 0
+
+    def _handle_refund_result(
+        self,
+        messages: list[BaseMessage],
+        tool_message: ToolMessage,
+    ) -> AIMessage:
+        """Create a ticket only for a proposed refund or human escalation."""
+
+        try:
+            result = json.loads(tool_message.content)
+        except (TypeError, ValueError):
+            return AIMessage(
+                content="The refund calculator returned an unreadable result. "
+                "No ticket was created."
+            )
+
+        if not isinstance(result, dict):
+            return AIMessage(
+                content="The refund calculator returned an invalid result. "
+                "No ticket was created."
+            )
+
+        status = result.get("status")
+        complaint_id = result.get("complaint_id", "")
+
+        if status == "proposed":
+            amount = result.get("refund_amount")
+
+            if not isinstance(amount, (int, float)) or isinstance(amount, bool):
+                return AIMessage(
+                    content="The proposed refund amount is invalid. "
+                    "No ticket was created."
+                )
+
+            resolution = (
+                f"Proposed {result.get('resolution_type', 'refund')}: "
+                f"{amount:.2f} {result.get('currency', 'INR')}. "
+                "Manager approval is required before processing."
+            )
+
+            return _call(
+                "create_complaint_ticket",
+                {
+                    "complaint_id": complaint_id,
+                    "proposed_resolution": resolution,
+                    "refund_coupon_amount": amount,
+                    "human_review_required": False,
+                },
+            )
+
+        if status == "human_review_required":
+            return _call(
+                "create_complaint_ticket",
+                {
+                    "complaint_id": complaint_id,
+                    "proposed_resolution": (
+                        "Escalated for human review. "
+                        "No automatic compensation is proposed."
+                    ),
+                    "refund_coupon_amount": 0,
+                    "human_review_required": True,
+                },
+            )
+
+        message = result.get(
+            "message",
+            "The refund could not be calculated.",
+        )
+
+        return AIMessage(content=f"{message} No ticket was created.")
+
+    @staticmethod
+    def _handle_ticket_result(tool_message: ToolMessage) -> AIMessage:
+        """Explain ticket creation without claiming a refund was processed."""
+
+        try:
+            result = json.loads(tool_message.content)
+        except (TypeError, ValueError):
+            return AIMessage(
+                content="The ticket tool returned an unreadable result."
+            )
+
+        if not isinstance(result, dict):
+            return AIMessage(
+                content="The ticket tool returned an invalid result."
+            )
+
+        if result.get("status") != "created":
+            return AIMessage(
+                content=result.get(
+                    "message",
+                    "The complaint ticket could not be created.",
+                )
+            )
+
+        ticket = result.get("ticket", {})
+
+        if not isinstance(ticket, dict):
+            return AIMessage(
+                content="The ticket was created, but its details are invalid."
+            )
+
+        ticket_id = ticket.get("ticket_id", "Unknown")
+
+        if ticket.get("approval_status") == "pending":
+            amount = ticket.get("refund_coupon_amount", 0)
+
+            return AIMessage(
+                content=(
+                    f"Complaint ticket {ticket_id} was created. "
+                    f"The proposed amount is ₹{amount:.2f}. "
+                    "Manager approval is pending. "
+                    "No refund has been processed."
+                )
+            )
+
+        if ticket.get("complaint_status") == "human_review_required":
+            return AIMessage(
+                content=(
+                    f"Human-review ticket {ticket_id} was created. "
+                    "It is saved for human handling. "
+                    "No compensation was issued and no refund was processed."
+                )
+            )
+
+        return AIMessage(
+            content=f"Complaint ticket {ticket_id} was created."
         )
 
 
