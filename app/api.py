@@ -9,10 +9,11 @@ from fastapi.responses import HTMLResponse
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel, Field
 
+load_dotenv()
+
 from app.graph import build_graph
 from app.tools.tickets import update_ticket_approval
-
-load_dotenv()
+from app.tracing import add_langfuse_callback
 
 app = FastAPI(title="Customer Complaint & Refund Agent")
 graph = build_graph()
@@ -308,7 +309,16 @@ def health():
 
 @app.post("/chat")
 def chat(body: ChatIn):
-    config = {"configurable": {"thread_id": body.thread_id}}
+    config = {
+        "configurable": {"thread_id": body.thread_id},
+        "tags": ["day-15-api"],
+        "metadata": {
+            "channel": "web-chat",
+            "operation": "chat",
+        },
+    }
+
+    config = add_langfuse_callback(config)
 
     out = graph.invoke(
         {"messages": [HumanMessage(content=body.message)]},
@@ -325,7 +335,6 @@ def chat(body: ChatIn):
 def approve(body: ApproveIn):
     config = {"configurable": {"thread_id": body.thread_id}}
 
-    # Read the pending action from the saved graph state.
     snapshot = graph.get_state(config)
     pending_action = snapshot.values.get("pending_action")
 
@@ -335,7 +344,6 @@ def approve(body: ApproveIn):
             detail="There is no pending action requiring approval.",
         )
 
-    # Complaint-ticket decisions use the ticket storage helper.
     if pending_action.get("type") == "ticket_approval":
         ticket_id = pending_action.get("ticket_id")
 
@@ -383,7 +391,6 @@ def approve(body: ApproveIn):
             "refund_processed": False,
         }
 
-    # Preserve the existing send_message approval workflow.
     if not body.approve:
         graph.update_state(
             config,
@@ -401,7 +408,16 @@ def approve(body: ApproveIn):
         as_node="agent",
     )
 
-    out = graph.invoke(None, config)
+    traced_config = add_langfuse_callback({
+        **config,
+        "tags": ["day-15-api", "human-approved"],
+        "metadata": {
+            "channel": "web-chat",
+            "operation": "approved-action",
+        },
+    })
+
+    out = graph.invoke(None, traced_config)
 
     return {
         "reply": out["messages"][-1].content,
