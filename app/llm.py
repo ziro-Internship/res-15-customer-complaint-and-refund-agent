@@ -125,6 +125,34 @@ class OfflineLLM:
                 {"refund_id": refund_id.group(0)},
             )
 
+        # Project document search.
+        if any(
+            word in lower
+            for word in [
+                "document",
+                "documents",
+                "policy",
+                "documentation",
+            ]
+        ):
+            match = re.search(
+                r"(?:search|find)\s+(?:project\s+)?documents?\s+for\s+(.+)",
+                text,
+                re.I,
+            )
+
+            query = (
+                match.group(1).strip(" :,.?!")
+                if match
+                else text
+            )
+
+            return _call(
+                "search_documents",
+                {"query": query},
+            )
+
+
         # Complaint search.
         if "complaint" in lower:
             query = re.sub(
@@ -159,33 +187,6 @@ class OfflineLLM:
                     "check_calendar_availability",
                     {"date": date.group(0)},
                 )
-
-        # Project document search.
-        if any(
-            word in lower
-            for word in [
-                "document",
-                "documents",
-                "policy",
-                "documentation",
-            ]
-        ):
-            match = re.search(
-                r"(?:search|find)\s+(?:project\s+)?documents?\s+for\s+(.+)",
-                text,
-                re.I,
-            )
-
-            query = (
-                match.group(1).strip(" :,.?!")
-                if match
-                else text
-            )
-
-            return _call(
-                "search_documents",
-                {"query": query},
-            )
 
         # General record lookup.
         found = re.search(

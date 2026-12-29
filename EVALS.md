@@ -16,8 +16,8 @@ Run evaluations using:
 
 | Run | Date | Pass rate | Main failures | Fix |
 |---|---|---|---|---|
-| v1 | 2026-12-29 | 96% (24/25) | `documentation-search`: complaint keyword caused complaint-search routing instead of document-search routing. | Identified and documented the routing overlap. |
-| v2 (after tracing) | Not run | Not available | Not run | No application code changes made during Day 14. |
+| v1 | 2026-12-29 | 96% (24/25) | `documentation-search`: complaint keyword caused complaint-search routing instead of document-search routing. | Traced the intent-routing overlap. |
+| v2 (after tracing) | 2026-12-29 | 100% (25/25) | None | Moved document-search routing before complaint-search routing in `app/llm.py`. |
 
 ## Test Coverage
 
@@ -38,21 +38,23 @@ The 25 scripted conversations cover:
 ## Pass-Rate Summary
 
 - Total scripted conversations: 25
-- Passed: 24
-- Failed: 1
-- Pass rate: 96%
+- Passed in final run: 25
+- Failed in final run: 0
+- Final pass rate: 100%
 
 ## Failure Analysis
 
-Failed case: `documentation-search`
+Failed case in v1: `documentation-search`
 
 Input: `find documents for complaint handling`
 
 Expected tool: `search_documents`
 
-Observed behavior: The offline intent router checks for the complaint keyword before checking document-search intent. Therefore, the complaint-search tool is selected.
+Root cause: The offline intent router checked for the complaint keyword before checking document-search intent. As a result, the complaint-search tool was selected.
 
-This issue was recorded as a known routing limitation. Application code was not modified as part of Day 14.
+Resolution: The document-search routing block was moved before the complaint-search block in `app/llm.py`.
+
+Verification: The final evaluation run passed all 25 scripted conversations, including `documentation-search`.
 
 ## Detailed Report
 
@@ -62,4 +64,4 @@ The evaluation runner generates the detailed case-by-case report at:
 
 ## Conclusion
 
-The agent achieved a 96% pass rate across 25 scripted conversations. The evaluation identified one intent-routing issue for future improvement.
+The agent achieved a final 100% pass rate across 25 scripted conversations after tracing and fixing the document-search intent-routing issue. The complete project test suite also passed all 51 tests.
