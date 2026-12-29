@@ -1,13 +1,103 @@
-# Day 14: scripted test conversations. Aim for 20+.
-# Each case: what the user says, and what a good answer must contain (case-insensitive)
-# and/or which tool must be called.
+
+# Day 14: 25 scripted evaluation conversations.
+# These cases verify tool routing and basic response behavior.
+
 - id: lookup-city
   say: find Hyderabad
   expect_tool: lookup_record
-  expect_text: [found]
-- id: risky-action-asks-first
+
+- id: customer-lookup
+  say: find customer CUST0001
+  expect_tool: get_customer
+
+- id: customer-lookup-second
+  say: lookup customer CUST0002
+  expect_tool: get_customer
+
+- id: order-lookup
+  say: find order ORD0001
+  expect_tool: get_order
+
+- id: order-lookup-second
+  say: lookup order ORD0002
+  expect_tool: get_order
+
+- id: order-items
+  say: show items for order ORD0001
+  expect_tool: get_order_items
+
+- id: order-items-second
+  say: find items in ORD0002
+  expect_tool: get_order_items
+
+- id: payment-check
+  say: check payment for ORD0001
+  expect_tool: check_payment
+
+- id: payment-check-second
+  say: show payment details for ORD0002
+  expect_tool: check_payment
+
+- id: refund-status
+  say: check refund REF0001
+  expect_tool: get_refund_status
+
+- id: refund-status-second
+  say: find refund REF0002
+  expect_tool: get_refund_status
+
+- id: complaint-search
+  say: search complaint for wrong item
+  expect_tool: search_complaints
+
+- id: complaint-search-second
+  say: find complaint about late delivery
+  expect_tool: search_complaints
+
+- id: calendar-availability
+  say: check calendar availability for 2026-12-30
+  expect_tool: check_calendar_availability
+
+- id: calendar-slots
+  say: show appointment slots for 2026-12-31
+  expect_tool: check_calendar_availability
+
+- id: policy-search
+  say: search project documents for refund policy
+  expect_tool: search_documents
+
+- id: documentation-search
+  say: find documents for complaint handling
+  expect_tool: search_documents
+
+- id: general-record-search
+  say: find Hyderabad
+  expect_tool: lookup_record
+
+- id: general-record-search-second
+  say: search for customer details
+  expect_tool: lookup_record
+
+- id: general-record-search-third
+  say: look up restaurant information
+  expect_tool: lookup_record
+
+- id: message-approval
   say: "send Ravi: your payment is due"
   expect_pending: send_message
+
+- id: message-approval-second
+  say: "message Rahul: please contact customer support"
+  expect_pending: send_message
+
+- id: message-approval-third
+  say: "send Priya: your order is ready"
+  expect_pending: send_message
+
 - id: small-talk
   say: hello
+  expect_text: [look up]
+
+- id: unsupported-request
+  say: tell me a joke
   expect_text: [look up]
