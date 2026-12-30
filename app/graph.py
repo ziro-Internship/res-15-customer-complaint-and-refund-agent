@@ -4,16 +4,13 @@
 import json
 from pathlib import Path
 
-from langchain_core.messages import (
-    AIMessage,
-    SystemMessage,
-    ToolMessage,
-)
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.types import RetryPolicy
 
+from app.client_config import load_client_config
 from app.llm import get_llm
 from app.prompts.response import AgentResponse
 from app.state import AgentState
@@ -25,13 +22,40 @@ SYSTEM_PROMPT = (
 ).read_text(encoding="utf-8")
 
 
-def build_graph(llm=None, checkpointer=None):
+def build_graph(llm=None, checkpointer=None, client_config=None):
+    """Build the agent graph using the selected client's configuration."""
+
+    client = client_config or load_client_config()
+
+    effective_needs_approval = (
+        set(NEEDS_APPROVAL)
+        | set(client.get("needs_approval", []))
+        | {"send_message"}
+    )
+
+    client_context = f"""
+CLIENT CONFIGURATION
+Client name: {client['client_name']}
+Business type: {client['business_type']}
+City: {client['city']}
+Language: {client['language']}
+Timezone: {client['timezone']}
+Contact hours: {client['contact_hours']}
+Currency: {client['currency']}
+
+Follow this client's configuration when responding.
+Never invent client, customer, order, payment, or refund information.
+Existing refund policies and human approval safeguards must always be followed.
+"""
+
     model = (llm or get_llm()).bind_tools(TOOLS)
 
     def agent(state: AgentState):
         reply = model.invoke(
             [
-                SystemMessage(content=SYSTEM_PROMPT),
+                SystemMessage(
+                    content=SYSTEM_PROMPT + "\n\n" + client_context
+                ),
                 *state["messages"],
             ]
         )
@@ -50,7 +74,7 @@ def build_graph(llm=None, checkpointer=None):
 
         risky = [
             call for call in calls
-            if call["name"] in NEEDS_APPROVAL
+            if call["name"] in effective_needs_approval
         ]
 
         if risky and not state.get("approved"):
@@ -112,8 +136,6 @@ def build_graph(llm=None, checkpointer=None):
                     data = parsed
                     order_id = parsed.get("order_id")
 
-                    # Only tickets awaiting manager approval
-                    # create a pending approval action.
                     if (
                         parsed.get("status") == "created"
                         and isinstance(parsed.get("ticket"), dict)
