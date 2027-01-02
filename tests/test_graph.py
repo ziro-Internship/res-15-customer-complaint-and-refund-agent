@@ -208,3 +208,16 @@ def test_human_review_ticket_response_does_not_claim_compensation():
     assert "human handling" in out.content
     assert "No compensation was issued" in out.content
     assert "no refund was processed" in out.content.lower()
+
+
+def test_complaint_search_takes_priority_over_customer_lookup():
+    model = OfflineLLM()
+
+    out = model.invoke([
+        HumanMessage(
+            content="Search complaints for customer CUST0001"
+        )
+    ])
+
+    assert out.tool_calls[0]["name"] == "search_complaints"
+    assert "CUST0001" in out.tool_calls[0]["args"]["query"]

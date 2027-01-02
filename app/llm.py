@@ -77,6 +77,21 @@ class OfflineLLM:
                 },
             )
 
+        # Complaint search must run before customer lookup because
+        # complaint queries may also contain a customer ID.
+        if "complaint" in lower:
+            query = re.sub(
+                r"\b(complaint|complaints|search|find|about)\b",
+                "",
+                text,
+                flags=re.I,
+            )
+
+            return _call(
+                "search_complaints",
+                {"query": query.strip(" :,.?!") or text},
+            )
+
         # Customer lookup.
         customer_id = re.search(r"\bCUST\d+\b", text, re.I)
 
@@ -150,21 +165,6 @@ class OfflineLLM:
             return _call(
                 "search_documents",
                 {"query": query},
-            )
-
-
-        # Complaint search.
-        if "complaint" in lower:
-            query = re.sub(
-                r"\b(complaint|search|find|about)\b",
-                "",
-                text,
-                flags=re.I,
-            )
-
-            return _call(
-                "search_complaints",
-                {"query": query.strip(" :,.?!") or text},
             )
 
         # Calendar demo availability.
