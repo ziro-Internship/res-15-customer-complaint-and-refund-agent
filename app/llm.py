@@ -77,9 +77,21 @@ class OfflineLLM:
                 },
             )
 
+        # Identify document-related requests before complaint search.
+        is_document_search = any(
+            word in lower
+            for word in [
+                "document",
+                "documents",
+                "policy",
+                "documentation",
+            ]
+        )
+
         # Complaint search must run before customer lookup because
         # complaint queries may also contain a customer ID.
-        if "complaint" in lower:
+        # Document searches are excluded from this condition.
+        if "complaint" in lower and not is_document_search:
             query = re.sub(
                 r"\b(complaint|complaints|search|find|about)\b",
                 "",
@@ -141,15 +153,7 @@ class OfflineLLM:
             )
 
         # Project document search.
-        if any(
-            word in lower
-            for word in [
-                "document",
-                "documents",
-                "policy",
-                "documentation",
-            ]
-        ):
+        if is_document_search:
             match = re.search(
                 r"(?:search|find)\s+(?:project\s+)?documents?\s+for\s+(.+)",
                 text,
