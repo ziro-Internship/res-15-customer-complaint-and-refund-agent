@@ -1,86 +1,72 @@
+
 # Customer Complaint & Refund Agent
 
-An AI-powered customer support agent designed to help restaurants and cafes handle delivery and dine-in complaints, verify order information, and recommend refunds or coupons according to business policies.
+An AI-powered customer support agent for restaurants and cafes. It helps support teams investigate customer complaints, retrieve verified order information, calculate policy-based refund recommendations, and create complaint tickets with human approval.
 
 Built as part of the **Ziro.digital 20-Day Agent Internship**.
+
+## Live Demo
+
+**Web Chat:** https://res-15-customer-complaint-and-refund.onrender.com/
+
+**Health Check:** https://res-15-customer-complaint-and-refund.onrender.com/health
+
+The application provides a browser-based chat interface for interacting with the agent.
 
 ## Who Uses It
 
 The primary users are customer support staff working in restaurants, cafes, and food delivery businesses.
 
-They handle customer complaints about:
+The agent supports complaints involving:
+
 - Missing or incorrect food items.
 - Cold or poor-quality food.
 - Delayed deliveries.
-- Order-related issues during dine-in.
+- Order-related issues.
 - Refund and compensation requests.
-
-## The Problem
-
-Restaurant support teams often handle complaints manually through WhatsApp and other communication channels.
-
-This can lead to:
-- Slow responses to unhappy customers.
-- Repeated manual order verification.
-- Inconsistent refund or coupon decisions.
-- Difficulty following company refund policies.
-- Increased workload for customer support staff.
 
 ## What the Agent Does
 
-The planned agent workflow will:
+The agent can:
 
-1. Understand customer complaints received through WhatsApp.
-2. Identify the order and retrieve relevant order information.
-3. Verify order facts using available records.
-4. Check the applicable refund and compensation policies.
-5. Recommend an appropriate refund or coupon.
-6. Request human approval before taking sensitive actions, such as sending messages or processing compensation.
+1. Understand customer complaints.
+2. Retrieve customer and order information.
+3. Check order items and payment information.
+4. Search complaint records and project policy documents.
+5. Calculate proposed compensation using configured refund rules.
+6. Create complaint tickets.
+7. Request human approval for sensitive actions.
+8. Maintain conversation state using LangGraph checkpointing.
 
-**Important:** The agent recommends actions based on verified information and configured policies. It must not invent order details or independently perform actions that require human approval.
+## Refund and Complaint Policy
+
+The agent uses the configured restaurant refund policy.
+
+| Complaint type | Proposed handling |
+|---|---|
+| Late delivery | If verified delivery time exceeds 50 minutes, propose a 100% refund of the verified order total. |
+| Wrong item | Calculate a 100% refund using the verified price of the originally ordered item and affected quantity. |
+| Missing item | Calculate a 100% refund using the verified price of the missing item and affected quantity. |
+| Food safety or cold food | Escalate for human review. No automatic compensation. |
+
+**Important safety limitation:** Refund calculations are recommendations. Refund tickets require manager approval. Recording an approval does not process a real payment or transfer money.
+
+The agent must use verified records and must never invent customer, order, delivery, payment, or refund information.
 
 ## How It Works
 
-The agent follows a tool-based workflow with human approval for sensitive actions.
+The application uses a browser-based chat interface connected to a FastAPI backend and a LangGraph agent workflow.
 
-```text
-START
-  |
-  v
-Receive Customer Complaint
-  |
-  v
-Understand the Complaint
-  |
-  v
-Look Up Order Information
-  |
-  v
-Verify Order Details
-  |
-  v
-Check Refund Policy
-  |
-  v
-Recommend Refund or Coupon
-  |
-  v
-Human Approval (if required)
-  |
-  v
-Perform Approved Action
-  |
-  v
-END
-```
+1. A user submits a complaint through Web Chat.
+2. FastAPI validates the request.
+3. LangGraph invokes the agent with the conversation state.
+4. The agent selects the appropriate tools.
+5. The tools retrieve records, search documents, or calculate proposed compensation.
+6. Sensitive actions enter a human approval workflow.
+7. The agent prepares a structured response.
+8. The response is returned to the browser.
 
-The agent workflow is designed around the following stages:
-
-- **Input:** Customer complaint and order information.
-- **Agent:** Understands the issue and decides which tool is needed.
-- **Tools:** Retrieve order records and support approved actions.
-- **Human approval:** Controls sensitive actions.
-- **Output:** A policy-based recommendation or approved response.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the architecture diagram and component explanation.
 
 ## Technology Stack
 
@@ -90,9 +76,51 @@ The agent workflow is designed around the following stages:
 - **API:** FastAPI
 - **Server:** Uvicorn
 - **Data validation:** Pydantic
-- **Environment configuration:** python-dotenv
+- **Configuration:** python-dotenv and YAML
+- **Conversation checkpointing:** LangGraph MemorySaver
+- **Tracing:** Langfuse
 - **Testing:** Pytest
 - **Synthetic data:** Faker
+- **Deployment:** Docker and Render
+
+## Available Agent Tools
+
+The project registers the following tools:
+
+| Tool | Purpose |
+|---|---|
+| `lookup_record` | Look up records |
+| `get_customer` | Retrieve customer information |
+| `get_order` | Retrieve order information |
+| `get_order_items` | Retrieve order items |
+| `search_complaints` | Search complaint records |
+| `check_payment` | Check payment information |
+| `get_refund_status` | Check refund request status |
+| `check_calendar_availability` | Check configured calendar availability |
+| `search_documents` | Search project policy and documentation |
+| `calculate_refund` | Calculate proposed compensation |
+| `create_complaint_ticket` | Create a complaint ticket |
+| `send_message` | Demonstration message action requiring approval |
+
+Some integrations are demonstration or local-data implementations. The project does not currently provide live payment processing, a production messaging integration, or a real external calendar integration.
+
+## Client Configuration
+
+Restaurant-specific settings are stored in:
+
+`config/client.yaml`
+
+The configuration includes:
+
+- Client name and business type.
+- City and language.
+- Time zone and contact hours.
+- Currency.
+- Actions requiring human approval.
+
+The client configuration loader is implemented in `app/client_config.py`.
+
+See [ADOPTION.md](ADOPTION.md) for the client adoption guide and second-client configuration swap test.
 
 ## Project Setup
 
@@ -107,7 +135,7 @@ cd res-15-customer-complaint-and-refund-agent
 
 **Windows:**
 
-```bash
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
 ```
@@ -141,7 +169,7 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-Configure the required model provider and API key if you want to use an external LLM. Refer to `.env.example` for the available settings.
+Configure an LLM provider if you want to use an external model. Langfuse tracing is optional and requires its own credentials.
 
 Never commit `.env` or expose API keys.
 
@@ -159,25 +187,29 @@ Start the terminal-based agent:
 python -m app.graph
 ```
 
-Or start the API server:
+Or start the browser-based application:
 
 ```bash
 uvicorn app.api:app --reload
 ```
 
-The API will be available at:
+Open:
 
 `http://localhost:8000`
 
+Health endpoint:
+
+`http://localhost:8000/health`
+
 ## Tests and Evaluations
 
-Run the automated tests:
+Run the automated test suite:
 
 ```bash
 pytest -q
 ```
 
-Run the agent evaluations:
+Run the scripted agent evaluations:
 
 ```bash
 python evals/run_evals.py
@@ -187,73 +219,67 @@ The evaluation report is generated at:
 
 `evals/report.md`
 
+The evaluation suite contains 25 scripted conversations.
+
 ## Deployment
 
-The project includes Docker configuration.
+The project includes Docker and Docker Compose configuration.
 
-To build and run the application:
+Build and start the application:
 
 ```bash
 docker compose up --build
 ```
 
-Live Demo: To be added after deployment.
+Stop the application:
 
-Demo Video: To be added.
+```bash
+docker compose down
+```
+
+The application is also deployed on Render:
+
+https://res-15-customer-complaint-and-refund.onrender.com/
 
 ## Repository Structure
 
 | Path | Purpose |
 |---|---|
-| `app/` | Agent application and supporting modules |
-| `config/` | Configuration files |
-| `data/` | Sample data |
-| `evals/` | Agent evaluation scripts |
+| `app/` | Agent application, graph, API, and supporting modules |
+| `app/tools/` | Customer, order, complaint, payment, refund, and document tools |
+| `app/prompts/` | System prompts and response schemas |
+| `config/` | Restaurant client configuration |
+| `data/` | Sample data and refund policy |
+| `evals/` | Scripted evaluation cases and runner |
 | `scripts/` | Utility and data-generation scripts |
 | `tests/` | Automated tests |
-| `.env.example` | Example environment configuration |
+| `ARCHITECTURE.md` | Architecture diagram and explanation |
+| `ADOPTION.md` | Client adoption guide |
+| `DESIGN.md` | Initial project design |
+| `EVALS.md` | Evaluation documentation |
 | `PROBLEM.md` | Problem definition and user stories |
 | `DATA_SCHEMA.md` | Data structure and field definitions |
 | `DATA_CARD.md` | Dataset documentation |
-| `DESIGN.md` | Agent architecture and workflow |
-| `EVALS.md` | Evaluation approach |
-| `ADOPTION.md` | Adoption and implementation guidance |
 | `requirements.txt` | Python dependencies |
-| `Dockerfile` | Docker build configuration |
+| `Dockerfile` | Docker image configuration |
 | `docker-compose.yml` | Docker Compose configuration |
-
-## Development Roadmap
-
-The project is being developed through the Ziro.digital 20-Day Agent Internship.
-
-| Day | Planned Work |
-|---|---|
-| 1 | Project kickoff and environment setup |
-| 2 | Problem definition and user stories |
-| 3 | Data schema |
-| 4 | Synthetic data generation |
-| 5 | Agent architecture and design |
-| 6–7 | Tools and testing |
-| 8 | Prompts and LLM integration |
-| 9–11 | Agent graph and state management |
-| 12 | API integration |
-| 14–15 | Evaluations |
-| 16 | Docker deployment |
-| 17 | Adoption documentation |
+| `.env.example` | Example environment configuration |
 
 ## Safety and Responsible Usage
 
 - Never commit API keys, passwords, or `.env` files.
 - Use synthetic or authorized data for development and testing.
-- Verify order information before recommending compensation.
-- Follow configured refund and coupon policies.
-- Require human approval for sensitive actions.
-- Never send messages or process compensation without the required approval.
+- Verify order and payment information before recommending compensation.
+- Follow the configured refund policy.
+- Require manager approval for refund tickets.
+- Require approval before sensitive message actions.
+- Never claim that a refund has been processed when only an approval decision has been recorded.
+- Escalate food safety complaints for human review.
 - Do not disclose another customer's private information.
 
 ## Project Goal
 
-The goal is to build a reliable AI agent that reduces manual customer-support work, improves response consistency, and helps restaurant teams resolve complaints efficiently while keeping important decisions under human control.
+The goal is to reduce manual restaurant customer-support work, improve response consistency, and help support teams resolve complaints using verified information and configured policies while keeping sensitive decisions under human control.
 
 ---
 
